@@ -1,6 +1,6 @@
 # Lenny Growth Assistant
 
-An academic project exploring how retrieval-augmented generation can help founders apply advice from Lenny's Podcast. Ask a growth question, inspect the cited episodes, then turn the conversation into an essay, a Markdown checklist or a static HTML document.
+An project exploring how retrieval-augmented generation can help founders apply advice from Lenny's Podcast. Ask a growth question, inspect the cited episodes, then turn the conversation into an essay, a Markdown checklist or a static HTML document.
 
 FastAPI serves the browser. PostgreSQL with pgvector stores transcript embeddings, messages and background jobs. A separate worker runs long writing tasks through Pi with Ollama or Anthropic. You can refresh the browser during generation and return to the saved draft.
 
