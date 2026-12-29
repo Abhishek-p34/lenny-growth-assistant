@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny Growth Assistant</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav aria-label="Chat history" id="rail">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path d="M8 25L16 17L20 21L28 11M20 11H28V19" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lenny<span>Growth Assistant</span></div>
+  <button id="create"><span aria-hidden="true">+</span> New chat</button>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search chats" aria-label="Search chats"></label>
+  <h2>Recent chats</h2>
+  <div id="chats"></div>
+  <button id="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg><span>Dark mode</span></button>
+</nav>
+<button hidden id="shade" aria-label="Dismiss sidebar"></button>
+<main>
+  <header><button id="toggle" title="Toggle sidebar" aria-label="Toggle sidebar" aria-controls="rail"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></svg></button><strong id="title">New chat</strong><span id="provider">Connecting…</span></header>
+  <section>
+    <div id="thread" aria-live="polite"></div>
+    <div id="progress" role="status"></div><div id="error" role="alert"></div>
+    <form id="composer">
+      <textarea required rows="2" maxlength="8000" placeholder="Ask about product, growth, or startup strategy…" aria-label="Message"></textarea>
+      <footer>
+        <select id="kind" aria-label="Output format"><option value="chat">Chat</option><option value="essay">Ship 30 essay</option><option value="markdown">Markdown</option><option value="html">HTML / CSS</option></select>
+        <small id="hint">Shift + Enter for a new line</small>
+        <button id="send" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </footer>
+    </form>
+    <div id="ideas" hidden>
+      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><b>Product strategy</b>How can I tell if we've found product-market fit?</button>
+      <button><svg viewBox="0 0 24 24"><path d="M2 18 9 11l4 4 9-10m-8 0h8v8"/></svg><b>Growth</b>What can we do to improve new user activation?</button>
+      <button data-kind="essay"><svg viewBox="0 0 24 24"><path d="m4 16 13-13q2-2 4 0t0 4L8 20l-5 1ZM14 6l4 4M12 21h9"/></svg><b>Ship 30 essay</b>Write an essay on founder-led sales for early startups.</button>
+    </div>
+  </section>
+  <div class="note">Based on Lenny’s Podcast · Check sources before sharing</div>
+</main>
+<aside hidden aria-label="Artifact viewer">
+  <footer><strong id="docTitle">Document</strong><button id="copy">Copy</button><button id="download">Download</button><button id="close" aria-label="Close viewer">×</button></footer>
+  <article></article>
+</aside>
+<template id="welcome">
+  <svg class="mark" viewBox="0 0 100 68" aria-hidden="true"><path d="M9 54Q30 53 44 34L54 43Q72 32 83 11M63 16 84 9 84 29"/><path d="M17 10v18m-9-9h18M34 4v8m-4-4h8"/></svg>
+  <h1>What are you trying to <em>grow?</em></h1>
+  <p>Explore ideas from Lenny’s Podcast and turn them into practical next steps.</p>
+</template>
+<dialog><h3 id="actionTitle"></h3><input maxlength="80" aria-label="Chat name"><p></p><footer><button id="cancel">Cancel</button><button id="rename">Rename</button><button id="remove">Remove</button></footer></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>
